@@ -1,0 +1,17 @@
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\Manager_EQM.exe
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\Manager_EQM.deps.json
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\Manager_EQM.runtimeconfig.json
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\Manager_EQM.dll
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\Manager_EQM.pdb
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.Form1.resources
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.Properties.Resources.resources
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.csproj.GenerateResource.cache
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.GeneratedMSBuildEditorConfig.editorconfig
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.AssemblyInfoInputs.cache
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.AssemblyInfo.cs
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.csproj.CoreCompileInputs.cache
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.dll
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\refint\Manager_EQM.dll
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.pdb
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\Manager_EQM.genruntimeconfig.cache
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Release\net10.0-windows\ref\Manager_EQM.dll

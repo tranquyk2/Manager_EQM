@@ -1,0 +1,123 @@
+﻿namespace Manager_EQM
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private Panel panelNavbar;
+        private Button btnHome;
+        private Button btnManage;
+        private Button btnReport;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            groupBox1 = new GroupBox();
+            panelNavbar = new Panel();
+            btnHome = new Button();
+            btnManage = new Button();
+            btnReport = new Button();
+            groupBox1.SuspendLayout();
+            panelNavbar.SuspendLayout();
+            SuspendLayout();
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(61, 4);
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(panelNavbar);
+            groupBox1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(197, 659);
+            groupBox1.TabIndex = 1;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Control Box";
+            // 
+            // panelNavbar
+            // 
+            panelNavbar.BackColor = Color.LightGray;
+            panelNavbar.Controls.Add(btnHome);
+            panelNavbar.Controls.Add(btnManage);
+            panelNavbar.Controls.Add(btnReport);
+            panelNavbar.Dock = DockStyle.Left;
+            panelNavbar.Location = new Point(3, 26);
+            panelNavbar.Name = "panelNavbar";
+            panelNavbar.Padding = new Padding(10);
+            panelNavbar.Size = new Size(194, 630);
+            panelNavbar.TabIndex = 0;
+            // 
+            // btnHome
+            // 
+            btnHome.FlatStyle = FlatStyle.Flat;
+            btnHome.Location = new Point(15, 20);
+            btnHome.Name = "btnHome";
+            btnHome.Size = new Size(150, 40);
+            btnHome.TabIndex = 0;
+            btnHome.Text = "Quản lý JIG";
+            // 
+            // btnManage
+            // 
+            btnManage.FlatStyle = FlatStyle.Flat;
+            btnManage.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnManage.Location = new Point(15, 70);
+            btnManage.Name = "btnManage";
+            btnManage.Size = new Size(150, 62);
+            btnManage.TabIndex = 1;
+            btnManage.Text = "Quản lý Spare Barth";
+            btnManage.Click += btnManage_Click;
+            // 
+            // btnReport
+            // 
+            btnReport.FlatStyle = FlatStyle.Flat;
+            btnReport.Location = new Point(13, 143);
+            btnReport.Name = "btnReport";
+            btnReport.Size = new Size(150, 40);
+            btnReport.TabIndex = 2;
+            btnReport.Text = "";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1198, 683);
+            Controls.Add(groupBox1);
+            Name = "Form1";
+            Text = "Form1";
+            groupBox1.ResumeLayout(false);
+            panelNavbar.ResumeLayout(false);
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private ContextMenuStrip contextMenuStrip1;
+        private GroupBox groupBox1;
+    }
+}

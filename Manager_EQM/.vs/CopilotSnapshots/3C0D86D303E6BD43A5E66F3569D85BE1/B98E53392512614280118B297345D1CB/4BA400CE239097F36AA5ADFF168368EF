@@ -1,0 +1,292 @@
+﻿using Manager_EQM.Models;
+using Manager_EQM.Services;
+using Manager_EQM.Forms;
+
+namespace Manager_EQM
+{
+    public partial class Form1 : Form
+    {
+        private SpartPartManager _sparePartManager = new();
+        private Dictionary<string, Button> _locationButtons = new();
+        private SparePart? _currentSelectedPart;
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitializeLocationButtons();
+            LoadSparePartData();
+
+            // Hook events cho buttons
+            button153.Click += button153_Click;  // Thêm sản phẩm
+            button155.Click += button155_Click;  // Xóa sản phẩm
+            button152.Click += button152_Click;  // Tìm sản phẩm
+        }
+
+        private void InitializeLocationButtons()
+        {
+            // Map locations with correct grid layout: 5 rows x 5 columns
+            // Slots arranged vertically in columns: 1,2,3,4,5 | 6,7,8,9,10 | 11,12,13,14,15 | etc.
+            string[] locations = { "A1", "B1", "C1", "D1", "C2", "D2" };
+            int[] panelIndices = { 1, 2, 3, 4, 5, 6 };
+
+            for (int locIdx = 0; locIdx < locations.Length; locIdx++)
+            {
+                string location = locations[locIdx];
+                int panelIndex = panelIndices[locIdx];
+
+                for (int i = 0; i < 25; i++)
+                {
+                    var btn = GetButtonByIndex(panelIndex, i);
+                    if (btn != null)
+                    {
+                        // Calculate slot number based on grid position
+                        int row = i % 5;    // 0-4 (top to bottom)
+                        int col = i / 5;    // 0-4 (left to right)
+                        int slot = row + 1 + (col * 5);
+
+                        string locationKey = $"{location}:{slot}";
+                        _locationButtons[locationKey] = btn;
+
+                        // Gắn event click nếu chưa có
+                        btn.Click -= LocationButton_Click;  // Remove old handler nếu có
+                        btn.Click += LocationButton_Click;
+                    }
+                }
+            }
+        }
+
+        private Button? GetButtonByIndex(int panelIndex, int buttonIndex)
+        {
+            // panelIndex: 1=A1, 2=B1, 3=C1, 4=D1, 5=C2, 6=D2
+            // buttonIndex: 0-24 (25 buttons per panel)
+
+            string buttonName = panelIndex switch
+            {
+                // A1: btnA1_1 to btnA1_25
+                1 => $"btnA1_{buttonIndex + 1}",
+                // B1: button27 to button51
+                2 => $"button{27 + buttonIndex}",
+                // C1: button52 to button76
+                3 => $"button{52 + buttonIndex}",
+                // D1: btnD1_1 to btnD1_25
+                4 => $"btnD1_{buttonIndex + 1}",
+                // C2: btnC2_1 to btnC2_25
+                5 => $"btnC2_{buttonIndex + 1}",
+                // D2: btnD2_1 to btnD2_25
+                6 => $"btnD2_{buttonIndex + 1}",
+                _ => null
+            };
+
+            if (string.IsNullOrEmpty(buttonName)) return null;
+
+            try
+            {
+                var field = this.GetType().GetField(buttonName, 
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                return field?.GetValue(this) as Button;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void LoadSparePartData()
+        {
+            ResetAllButtons();
+        }
+
+        private void ResetAllButtons()
+        {
+            foreach (var btn in _locationButtons.Values)
+            {
+                btn.BackColor = SystemColors.Control;
+                btn.FlatAppearance.BorderColor = Color.Black;
+            }
+        }
+
+        private void LocationButton_Click(object? sender, EventArgs e)
+        {
+            if (sender is Button btn)
+            {
+                var locationKey = _locationButtons.FirstOrDefault(x => x.Value == btn).Key;
+                if (!string.IsNullOrEmpty(locationKey))
+                {
+                    // Parse locationKey: "A1:5" -> location="A1", slot=5
+                    var parts = locationKey.Split(':');
+                    if (parts.Length == 2 && int.TryParse(parts[1], out int slot))
+                    {
+                        string location = parts[0];
+                        var part = _sparePartManager.GetByLocation(location, slot);
+                        if (part != null)
+                        {
+                            DisplayPartInfo(part);
+                        }
+                        else
+                        {
+                            MessageBox.Show($"Không có sản phẩm tại vị trí {location} slot {slot}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            ClearPartInfo();
+                        }
+                    }
+                }
+            }
+        }
+
+        private void DisplayPartInfo(SparePart part)
+        {
+            _currentSelectedPart = part;
+            textBox2.Text = part.Name;
+            textBox3.Text = part.Quantity.ToString();
+            textBox4.Text = $"{part.Location}:{part.Slot}";
+
+            if (!string.IsNullOrEmpty(part.ImagePath) && File.Exists(part.ImagePath))
+            {
+                try
+                {
+                    pictureBox1.Image = Image.FromFile(part.ImagePath);
+                }
+                catch
+                {
+                    pictureBox1.Image = null;
+                }
+            }
+            else
+            {
+                pictureBox1.Image = null;
+            }
+        }
+
+        private void ClearPartInfo()
+        {
+            _currentSelectedPart = null;
+            textBox2.Clear();
+            textBox3.Clear();
+            textBox4.Clear();
+            pictureBox1.Image = null;
+        }
+
+        private void button153_Click(object sender, EventArgs e)
+        {
+            // Nút "Thêm sản phẩm"
+            using (var form = new AddSpartPartForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    var newPart = new SparePart
+                    {
+                        Name = form.ProductName,
+                        Quantity = form.Quantity,
+                        Location = form.Location,
+                        Slot = form.Slot,
+                        ImagePath = form.ImagePath
+                    };
+
+                    _sparePartManager.Add(newPart);
+                    HighlightLocation(newPart.Location, newPart.Slot);
+                    DisplayPartInfo(newPart);
+                    MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void HighlightLocation(string location, int slot)
+        {
+            ResetAllButtons();
+            string locationKey = $"{location}:{slot}";
+            if (_locationButtons.TryGetValue(locationKey, out var btn))
+            {
+                btn.BackColor = Color.Yellow;
+                btn.FlatAppearance.BorderColor = Color.Orange;
+                btn.FlatAppearance.BorderSize = 3;
+            }
+        }
+
+        private void button152_Click(object sender, EventArgs e)
+        {
+            // Nút "Tìm sản phẩm"
+            var searchName = textBox5?.Text ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(searchName))
+            {
+                MessageBox.Show("Vui lòng nhập tên sản phẩm để tìm kiếm!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var part = _sparePartManager.GetAll().FirstOrDefault(p => p.Name.Contains(searchName, StringComparison.OrdinalIgnoreCase));
+            if (part != null)
+            {
+                HighlightLocation(part.Location, part.Slot);
+                DisplayPartInfo(part);
+                MessageBox.Show($"Tìm thấy sản phẩm: {part.Name} tại vị trí {part.Location}:{part.Slot}", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy sản phẩm!", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ResetAllButtons();
+                ClearPartInfo();
+            }
+        }
+
+        private void button155_Click(object sender, EventArgs e)
+        {
+            // Nút "Xóa sản phẩm"
+            if (_currentSelectedPart == null)
+            {
+                MessageBox.Show("Vui lòng chọn sản phẩm để xóa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (MessageBox.Show($"Bạn chắc chắn muốn xóa sản phẩm '{_currentSelectedPart.Name}'?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                _sparePartManager.Delete(_currentSelectedPart.Id);
+                ResetAllButtons();
+                ClearPartInfo();
+                MessageBox.Show("Xóa sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnManage_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void toolStripContainer1_ContentPanel_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

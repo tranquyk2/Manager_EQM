@@ -1,0 +1,5 @@
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\publish\Manager_EQM.exe
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\publish\Manager_EQM.dll
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\publish\Manager_EQM.deps.json
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\publish\Manager_EQM.runtimeconfig.json
+D:\Manager_EQM\Manager_EQM\Manager_EQM\bin\Release\net10.0-windows\publish\Manager_EQM.pdb

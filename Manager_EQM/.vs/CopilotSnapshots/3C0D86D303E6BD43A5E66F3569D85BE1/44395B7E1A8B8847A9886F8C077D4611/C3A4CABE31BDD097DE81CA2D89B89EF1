@@ -1,0 +1,111 @@
+﻿namespace Manager_EQM
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+        private Panel panelNavbar;
+        private Button btnHome;
+        private Button btnManage;
+        private Button btnReport;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            groupBox1 = new GroupBox();
+            panelNavbar = new Panel();
+            btnHome = new Button();
+            btnManage = new Button();
+            btnReport = new Button();
+            SuspendLayout();
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(61, 4);
+            // 
+            // panelNavbar
+            // 
+            panelNavbar.Dock = DockStyle.Left;
+            panelNavbar.Width = 180;
+            panelNavbar.BackColor = Color.LightGray;
+            panelNavbar.Padding = new Padding(10);
+            // 
+            // btnHome
+            // 
+            btnHome.Text = "Trang chủ";
+            btnHome.Size = new Size(150, 40);
+            btnHome.Location = new Point(15, 20);
+            btnHome.FlatStyle = FlatStyle.Flat;
+            // 
+            // btnManage
+            // 
+            btnManage.Text = "Quản lý";
+            btnManage.Size = new Size(150, 40);
+            btnManage.Location = new Point(15, 70);
+            btnManage.FlatStyle = FlatStyle.Flat;
+            // 
+            // btnReport
+            // 
+            btnReport.Text = "Báo cáo";
+            btnReport.Size = new Size(150, 40);
+            btnReport.Location = new Point(15, 120);
+            btnReport.FlatStyle = FlatStyle.Flat;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(197, 659);
+            groupBox1.TabIndex = 1;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Control Box";
+            groupBox1.Controls.Add(panelNavbar);
+            // 
+            // panelNavbar Controls
+            // 
+            panelNavbar.Controls.Add(btnHome);
+            panelNavbar.Controls.Add(btnManage);
+            panelNavbar.Controls.Add(btnReport);
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1198, 683);
+            Controls.Add(groupBox1);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private ContextMenuStrip contextMenuStrip1;
+        private GroupBox groupBox1;
+    }
+}

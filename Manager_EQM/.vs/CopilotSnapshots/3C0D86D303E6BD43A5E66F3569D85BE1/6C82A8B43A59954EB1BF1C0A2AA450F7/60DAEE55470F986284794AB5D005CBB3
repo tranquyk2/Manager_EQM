@@ -1,0 +1,180 @@
+﻿using Manager_EQM.Models;
+using Manager_EQM.Services;
+using Manager_EQM.Forms;
+
+namespace Manager_EQM
+{
+    public partial class Form1 : Form
+    {
+        private SpartPartManager _sparePartManager = new();
+        private Dictionary<string, Button> _locationButtons = new();
+        private SparePart? _currentSelectedPart;
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitializeLocationButtons();
+            LoadSparePartData();
+        }
+
+        private void InitializeLocationButtons()
+        {
+            // Map location names to buttons từ Designer
+            // Ví dụ: A1 = button2, A2 = button3, ...
+            _locationButtons["A1"] = button2;
+            _locationButtons["A2"] = button3;
+            // ... thêm các vị trị khác theo thiết kế của bạn
+
+            // Gán sự kiện click cho tất cả button
+            foreach (var btn in _locationButtons.Values)
+            {
+                btn.Click += LocationButton_Click;
+            }
+        }
+
+        private void LoadSparePartData()
+        {
+            ResetAllButtons();
+        }
+
+        private void ResetAllButtons()
+        {
+            foreach (var btn in _locationButtons.Values)
+            {
+                btn.BackColor = SystemColors.Control;
+                btn.FlatAppearance.BorderColor = Color.Black;
+            }
+        }
+
+        private void LocationButton_Click(object? sender, EventArgs e)
+        {
+            if (sender is Button btn)
+            {
+                var location = _locationButtons.FirstOrDefault(x => x.Value == btn).Key;
+                if (!string.IsNullOrEmpty(location))
+                {
+                    // Tìm sản phẩm ở vị trí này
+                    var part = _sparePartManager.GetByLocation(location, 1); // Slot = 1 (mặc định)
+                    if (part != null)
+                    {
+                        DisplayPartInfo(part);
+                    }
+                }
+            }
+        }
+
+        private void DisplayPartInfo(SparePart part)
+        {
+            _currentSelectedPart = part;
+            // Hiển thị thông tin trong groupBox (cần update Designer để có các control này)
+            // Ví dụ:
+            // txtPartName.Text = part.Name;
+            // txtQuantity.Text = part.Quantity.ToString();
+            // txtLocation.Text = part.Location;
+            // txtSlot.Text = part.Slot.ToString();
+        }
+
+        private void button152_Click(object sender, EventArgs e)
+        {
+            // Nút "Thêm sản phẩm"
+            using (var form = new AddSpartPartForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    var newPart = new SparePart
+                    {
+                        Name = form.ProductName,
+                        Quantity = form.Quantity,
+                        Location = form.Location,
+                        Slot = form.Slot,
+                        ImagePath = form.ImagePath
+                    };
+
+                    _sparePartManager.Add(newPart);
+                    HighlightLocation(newPart.Location);
+                    MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void HighlightLocation(string location)
+        {
+            ResetAllButtons();
+            if (_locationButtons.TryGetValue(location, out var btn))
+            {
+                btn.BackColor = Color.Yellow;
+                btn.FlatAppearance.BorderColor = Color.Orange;
+                btn.FlatAppearance.BorderSize = 3;
+            }
+        }
+
+        private void button155_Click(object sender, EventArgs e)
+        {
+            // Nút "Tìm sản phẩm"
+            var searchName = textBox5?.Text ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(searchName))
+            {
+                MessageBox.Show("Vui lòng nhập tên sản phẩm để tìm kiếm!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var part = _sparePartManager.GetAll().FirstOrDefault(p => p.Name.Contains(searchName, StringComparison.OrdinalIgnoreCase));
+            if (part != null)
+            {
+                HighlightLocation(part.Location);
+                DisplayPartInfo(part);
+                MessageBox.Show($"Tìm thấy sản phẩm: {part.Name} tại vị trí {part.Location}", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy sản phẩm!", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ResetAllButtons();
+            }
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnManage_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void toolStripContainer1_ContentPanel_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

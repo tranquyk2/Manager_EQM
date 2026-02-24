@@ -1,0 +1,56 @@
+[
+  {
+    "Id": "80f8b49e-09de-4490-af1e-bc3e640e79e1",
+    "Name": "a",
+    "Quantity": 1,
+    "Location": "D2",
+    "Slot": 3,
+    "ImagePath": "C:\\Users\\quyqu\\Downloads\\ae228882-a75e-4bbb-b9ef-07ef3a5103d7.jpg",
+    "CreatedDate": "2026-02-12T12:57:00.6635703+07:00"
+  },
+  {
+    "Id": "e2c685a3-a0a2-4c9b-9c35-90362eb3c29f",
+    "Name": "1",
+    "Quantity": 1,
+    "Location": "A1",
+    "Slot": 1,
+    "ImagePath": "C:\\Users\\quyqu\\Downloads\\ae228882-a75e-4bbb-b9ef-07ef3a5103d7.jpg",
+    "CreatedDate": "2026-02-12T12:57:11.2262326+07:00"
+  },
+  {
+    "Id": "58f660bc-5161-46ed-867c-9d932a517dec",
+    "Name": "q",
+    "Quantity": 11,
+    "Location": "A2",
+    "Slot": 4,
+    "ImagePath": "C:\\Users\\quyqu\\Downloads\\ae228882-a75e-4bbb-b9ef-07ef3a5103d7.jpg",
+    "CreatedDate": "2026-02-12T13:08:56.3761139+07:00"
+  },
+  {
+    "Id": "8c8140bc-f1c2-449f-ab3a-74d7ee147196",
+    "Name": "pin1",
+    "Quantity": 1,
+    "Location": "A1",
+    "Slot": 6,
+    "ImagePath": "",
+    "CreatedDate": "2026-02-12T13:44:01.8765529+07:00"
+  },
+  {
+    "Id": "ac1aea08-a8d2-47d9-898a-8875fb7e0e3a",
+    "Name": "pin2",
+    "Quantity": 1,
+    "Location": "A1",
+    "Slot": 11,
+    "ImagePath": "",
+    "CreatedDate": "2026-02-12T13:44:27.520267+07:00"
+  },
+  {
+    "Id": "ac1aea08-a8d2-47d9-898a-8875fb7e0e3a",
+    "Name": "pin2",
+    "Quantity": 1,
+    "Location": "A2",
+    "Slot": 15,
+    "ImagePath": "",
+    "CreatedDate": "2026-02-12T13:44:27.520267+07:00"
+  }
+]

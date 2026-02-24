@@ -1,0 +1,345 @@
+﻿using Manager_EQM.Models;
+using Manager_EQM.Services;
+using Manager_EQM.Forms;
+
+namespace Manager_EQM
+{
+    public partial class Form1 : Form
+    {
+        private SpartPartManager _sparePartManager = new();
+        private Dictionary<string, Button> _locationButtons = new();
+        private SparePart? _currentSelectedPart;
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitializeLocationButtons();
+            LoadSparePartData();
+        }
+
+        private void InitializeLocationButtons()
+        {
+            // Map A1 (flowLayoutPanel1: button2-26, slots 1-25)
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(1, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"A1:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+
+            // Map B1 (flowLayoutPanel2: button27-51, slots 1-25)
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(2, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"B1:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+
+            // Map C1 (flowLayoutPanel3: button52-76, slots 1-25)
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(3, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"C1:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+
+            // Map D1 (flowLayoutPanel4: button77-101, slots 1-25)
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(4, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"D1:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+
+            // Map C2 (flowLayoutPanel5: button102-126, slots 1-25) - hoặc D2?
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(5, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"C2:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+
+            // Map D2 (flowLayoutPanel6: button127-151, slots 1-25)
+            for (int i = 0; i < 25; i++)
+            {
+                var btn = GetButtonByIndex(6, i);
+                if (btn != null)
+                {
+                    int slot = i + 1;
+                    string locationKey = $"D2:{slot}";
+                    _locationButtons[locationKey] = btn;
+                    btn.Click += LocationButton_Click;
+                }
+            }
+        }
+
+        private Button? GetButtonByIndex(int panelIndex, int buttonIndex)
+        {
+            // panelIndex: 1=flowLayoutPanel1, 2=flowLayoutPanel2, ..., 6=flowLayoutPanel6
+            // buttonIndex: 0-24 (25 buttons per panel)
+            return panelIndex switch
+            {
+                1 => buttonIndex switch
+                {
+                    0 => button2, 1 => button3, 2 => button4, 3 => button5, 4 => button6,
+                    5 => button7, 6 => button8, 7 => button9, 8 => button10, 9 => button11,
+                    10 => button12, 11 => button13, 12 => button14, 13 => button15, 14 => button16,
+                    15 => button17, 16 => button18, 17 => button19, 18 => button20, 19 => button21,
+                    20 => button22, 21 => button23, 22 => button24, 23 => button25, 24 => button26,
+                    _ => null
+                },
+                2 => buttonIndex switch
+                {
+                    0 => button27, 1 => button28, 2 => button29, 3 => button30, 4 => button31,
+                    5 => button32, 6 => button33, 7 => button34, 8 => button35, 9 => button36,
+                    10 => button37, 11 => button38, 12 => button39, 13 => button40, 14 => button41,
+                    15 => button42, 16 => button43, 17 => button44, 18 => button45, 19 => button46,
+                    20 => button47, 21 => button48, 22 => button49, 23 => button50, 24 => button51,
+                    _ => null
+                },
+                3 => buttonIndex switch
+                {
+                    0 => button52, 1 => button53, 2 => button54, 3 => button55, 4 => button56,
+                    5 => button57, 6 => button58, 7 => button59, 8 => button60, 9 => button61,
+                    10 => button62, 11 => button63, 12 => button64, 13 => button65, 14 => button66,
+                    15 => button67, 16 => button68, 17 => button69, 18 => button70, 19 => button71,
+                    20 => button72, 21 => button73, 22 => button74, 23 => button75, 24 => button76,
+                    _ => null
+                },
+                4 => buttonIndex switch
+                {
+                    0 => button77, 1 => button78, 2 => button79, 3 => button80, 4 => button81,
+                    5 => button82, 6 => button83, 7 => button84, 8 => button85, 9 => button86,
+                    10 => button87, 11 => button88, 12 => button89, 13 => button90, 14 => button91,
+                    15 => button92, 16 => button93, 17 => button94, 18 => button95, 19 => button96,
+                    20 => button97, 21 => button98, 22 => button99, 23 => button100, 24 => button101,
+                    _ => null
+                },
+                5 => buttonIndex switch
+                {
+                    0 => button102, 1 => button103, 2 => button104, 3 => button105, 4 => button106,
+                    5 => button107, 6 => button108, 7 => button109, 8 => button110, 9 => button111,
+                    10 => button112, 11 => button113, 12 => button114, 13 => button115, 14 => button116,
+                    15 => button117, 16 => button118, 17 => button119, 18 => button120, 19 => button121,
+                    20 => button122, 21 => button123, 22 => button124, 23 => button125, 24 => button126,
+                    _ => null
+                },
+                6 => buttonIndex switch
+                {
+                    0 => button127, 1 => button128, 2 => button129, 3 => button130, 4 => button131,
+                    5 => button132, 6 => button133, 7 => button134, 8 => button135, 9 => button136,
+                    10 => button137, 11 => button138, 12 => button139, 13 => button140, 14 => button141,
+                    15 => button142, 16 => button143, 17 => button144, 18 => button145, 19 => button146,
+                    20 => button147, 21 => button148, 22 => button149, 23 => button150, 24 => button151,
+                    _ => null
+                },
+                _ => null
+            };
+        }
+
+        private void LoadSparePartData()
+        {
+            ResetAllButtons();
+        }
+
+        private void ResetAllButtons()
+        {
+            foreach (var btn in _locationButtons.Values)
+            {
+                btn.BackColor = SystemColors.Control;
+                btn.FlatAppearance.BorderColor = Color.Black;
+            }
+        }
+
+        private void LocationButton_Click(object? sender, EventArgs e)
+        {
+            if (sender is Button btn)
+            {
+                var locationKey = _locationButtons.FirstOrDefault(x => x.Value == btn).Key;
+                if (!string.IsNullOrEmpty(locationKey))
+                {
+                    // Parse locationKey: "A1:5" -> location="A1", slot=5
+                    var parts = locationKey.Split(':');
+                    if (parts.Length == 2 && int.TryParse(parts[1], out int slot))
+                    {
+                        string location = parts[0];
+                        var part = _sparePartManager.GetByLocation(location, slot);
+                        if (part != null)
+                        {
+                            DisplayPartInfo(part);
+                        }
+                        else
+                        {
+                            MessageBox.Show($"Không có sản phẩm tại vị trí {location} slot {slot}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            ClearPartInfo();
+                        }
+                    }
+                }
+            }
+        }
+
+        private void DisplayPartInfo(SparePart part)
+        {
+            _currentSelectedPart = part;
+            textBox2.Text = part.Name;
+            textBox3.Text = part.Quantity.ToString();
+            textBox4.Text = $"{part.Location}:{part.Slot}";
+
+            if (!string.IsNullOrEmpty(part.ImagePath) && File.Exists(part.ImagePath))
+            {
+                try
+                {
+                    pictureBox1.Image = Image.FromFile(part.ImagePath);
+                }
+                catch
+                {
+                    pictureBox1.Image = null;
+                }
+            }
+            else
+            {
+                pictureBox1.Image = null;
+            }
+        }
+
+        private void ClearPartInfo()
+        {
+            _currentSelectedPart = null;
+            textBox2.Clear();
+            textBox3.Clear();
+            textBox4.Clear();
+            pictureBox1.Image = null;
+        }
+
+        private void button152_Click(object sender, EventArgs e)
+        {
+            // Nút "Thêm sản phẩm"
+            using (var form = new AddSpartPartForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    var newPart = new SparePart
+                    {
+                        Name = form.ProductName,
+                        Quantity = form.Quantity,
+                        Location = form.Location,
+                        Slot = form.Slot,
+                        ImagePath = form.ImagePath
+                    };
+
+                    _sparePartManager.Add(newPart);
+                    HighlightLocation(newPart.Location, newPart.Slot);
+                    DisplayPartInfo(newPart);
+                    MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void HighlightLocation(string location, int slot)
+        {
+            ResetAllButtons();
+            string locationKey = $"{location}:{slot}";
+            if (_locationButtons.TryGetValue(locationKey, out var btn))
+            {
+                btn.BackColor = Color.Yellow;
+                btn.FlatAppearance.BorderColor = Color.Orange;
+                btn.FlatAppearance.BorderSize = 3;
+            }
+        }
+
+        private void button155_Click(object sender, EventArgs e)
+        {
+            // Nút "Tìm sản phẩm"
+            var searchName = textBox5?.Text ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(searchName))
+            {
+                MessageBox.Show("Vui lòng nhập tên sản phẩm để tìm kiếm!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var part = _sparePartManager.GetAll().FirstOrDefault(p => p.Name.Contains(searchName, StringComparison.OrdinalIgnoreCase));
+            if (part != null)
+            {
+                HighlightLocation(part.Location, part.Slot);
+                DisplayPartInfo(part);
+                MessageBox.Show($"Tìm thấy sản phẩm: {part.Name} tại vị trí {part.Location}:{part.Slot}", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy sản phẩm!", "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ResetAllButtons();
+                ClearPartInfo();
+            }
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnManage_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void toolStripContainer1_ContentPanel_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

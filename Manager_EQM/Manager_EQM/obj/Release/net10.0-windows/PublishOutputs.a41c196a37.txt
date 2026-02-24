@@ -1,0 +1,5 @@
+E:\EQM-Manager\Manager_EQM.exe
+E:\EQM-Manager\Manager_EQM.dll
+E:\EQM-Manager\Manager_EQM.deps.json
+E:\EQM-Manager\Manager_EQM.runtimeconfig.json
+E:\EQM-Manager\Manager_EQM.pdb
