@@ -15,3 +15,4 @@ D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Debug\net10.0-windows\refint\Manager_
 D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Debug\net10.0-windows\Manager_EQM.pdb
 D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Debug\net10.0-windows\Manager_EQM.genruntimeconfig.cache
 D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Debug\net10.0-windows\ref\Manager_EQM.dll
+D:\Manager_EQM\Manager_EQM\Manager_EQM\obj\Debug\net10.0-windows\Manager_EQM.sourcelink.json

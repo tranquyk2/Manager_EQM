@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Manager_EQM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8e2dc281a1b852ac72a89c75ef68eae63ae47bfc")]
 [assembly: System.Reflection.AssemblyProductAttribute("Manager_EQM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Manager_EQM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

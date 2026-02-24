@@ -72,8 +72,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
@@ -256,8 +260,8 @@
               "Title": "Form1.Designer.cs",
               "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.Designer.cs",
               "RelativeDocumentMoniker": "Manager_EQM\\Form1.Designer.cs",
-              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.Designer.cs*",
-              "RelativeToolTip": "Manager_EQM\\Form1.Designer.cs*",
+              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.Designer.cs",
+              "RelativeToolTip": "Manager_EQM\\Form1.Designer.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAiwBYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-12T05:48:31.079Z",

@@ -72,26 +72,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AddJigForm.cs [Design]",
-              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddJigForm.cs",
-              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddJigForm.cs",
-              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddJigForm.cs [Design]",
-              "RelativeToolTip": "Manager_EQM\\Forms\\AddJigForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-23T05:49:40.42Z"
             },
             {
               "$type": "Document",
@@ -103,18 +88,6 @@
               "RelativeToolTip": "Manager_EQM\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-23T02:38:12.233Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AddSpartPartForm.cs [Design]",
-              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs",
-              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddSpartPartForm.cs",
-              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
-              "RelativeToolTip": "Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-23T02:38:28.606Z",
               "EditorCaption": " [Design]"
             },
             {
@@ -153,17 +126,6 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.cs",
-              "RelativeDocumentMoniker": "Manager_EQM\\Form1.cs",
-              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.cs [Design]",
-              "RelativeToolTip": "Manager_EQM\\Form1.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-12T06:06:51.376Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 7,
               "Title": "AddSpartPartForm.cs",
               "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs",
@@ -185,17 +147,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-12T06:53:35.979Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "AddSpartPartForm.cs [Design]",
-              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs",
-              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddSpartPartForm.cs",
-              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
-              "RelativeToolTip": "Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-12T06:53:54.016Z"
             },
             {
               "$type": "Document",
@@ -266,6 +217,55 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-12T05:48:31.079Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AddJigForm.cs [Design]",
+              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddJigForm.cs",
+              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddJigForm.cs",
+              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddJigForm.cs [Design]",
+              "RelativeToolTip": "Manager_EQM\\Forms\\AddJigForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T05:49:40.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AddSpartPartForm.cs [Design]",
+              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs",
+              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddSpartPartForm.cs",
+              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
+              "RelativeToolTip": "Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T02:38:28.606Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.cs",
+              "RelativeDocumentMoniker": "Manager_EQM\\Form1.cs",
+              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Form1.cs [Design]",
+              "RelativeToolTip": "Manager_EQM\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-12T06:06:51.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AddSpartPartForm.cs [Design]",
+              "DocumentMoniker": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs",
+              "RelativeDocumentMoniker": "Manager_EQM\\Forms\\AddSpartPartForm.cs",
+              "ToolTip": "D:\\Manager_EQM\\Manager_EQM\\Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
+              "RelativeToolTip": "Manager_EQM\\Forms\\AddSpartPartForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-12T06:53:54.016Z"
             }
           ]
         }

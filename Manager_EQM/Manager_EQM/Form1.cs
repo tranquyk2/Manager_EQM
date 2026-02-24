@@ -14,6 +14,13 @@ namespace Manager_EQM
         private Dictionary<string, Button[]> _jigLevelButtons = new(); // Store 4 level buttons for each location
         private SparePart? _currentSelectedPart;
         private Jig? _currentSelectedJig;
+        
+        // Lưu vị trí đã chọn để tái sử dụng
+        private string? _selectedSparePartLocation;
+        private int _selectedSparePartSlot;
+        private string? _selectedJigRack;
+        private int _selectedJigSubRack;
+        private int _selectedJigLevel;
 
         public Form1()
         {
@@ -308,6 +315,10 @@ namespace Manager_EQM
                     {
                         string location = parts[0];
 
+                        // Lưu vị trí đã chọn
+                        _selectedSparePartLocation = location;
+                        _selectedSparePartSlot = slot;
+
                         // Sáng ô được nhấp
                         HighlightLocation(location, slot);
 
@@ -363,6 +374,12 @@ namespace Manager_EQM
         {
             using (var form = new AddSpartPartForm())
             {
+                // Nếu có vị trí đã chọn, tự động chọn nó trong form
+                if (_selectedSparePartLocation != null)
+                {
+                    form.SetSelection(_selectedSparePartLocation, _selectedSparePartSlot);
+                }
+
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     var existingPart = _sparePartManager.GetByLocation(form.Location, form.Slot);
@@ -387,6 +404,10 @@ namespace Manager_EQM
                     HighlightLocation(newPart.Location, newPart.Slot);
                     DisplayPartInfo(newPart);
                     MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    
+                    // Reset vị trí đã chọn sau khi add thành công
+                    _selectedSparePartLocation = null;
+                    _selectedSparePartSlot = 0;
                 }
             }
         }
@@ -635,6 +656,11 @@ namespace Manager_EQM
 
             string rack = parts[0];
 
+            // Lưu vị trí đã chọn
+            _selectedJigRack = rack;
+            _selectedJigSubRack = subRack;
+            _selectedJigLevel = level;
+
             // Load data and highlight this location
             LoadJigData();
             HighlightJigLocation(rack, subRack, level);
@@ -702,6 +728,12 @@ namespace Manager_EQM
         {
             using (var form = new AddJigForm())
             {
+                // Nếu có vị trí đã chọn, tự động chọn nó trong form
+                if (_selectedJigRack != null)
+                {
+                    form.SetSelection(_selectedJigRack, _selectedJigSubRack, _selectedJigLevel);
+                }
+
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     var existingJig = _jigManager.GetByLocation(form.Rack, form.SubRack, form.Level);
@@ -727,6 +759,11 @@ namespace Manager_EQM
                     HighlightJigLocation(newJig.Rack, newJig.SubRack, newJig.Level);
                     DisplayJigInfo(newJig);
                     MessageBox.Show("Thêm JIG thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    
+                    // Reset vị trí đã chọn sau khi add thành công
+                    _selectedJigRack = null;
+                    _selectedJigSubRack = 0;
+                    _selectedJigLevel = 0;
                 }
             }
         }
